@@ -1,5 +1,7 @@
 # BookTalk · 书说
 
+[![ci](https://github.com/old884888/booktalk/actions/workflows/ci.yml/badge.svg)](https://github.com/old884888/booktalk/actions/workflows/ci.yml)
+
 **Re-voice a book you own into another style, and export a readable EPUB.**
 Local-first, single user, bring your own API key. No cloud, no account, no telemetry.
 
@@ -44,7 +46,7 @@ Local-first, single user, bring your own API key. No cloud, no account, no telem
 Requires **Node ≥ 22** and **pnpm ≥ 10**.
 
 ```bash
-git clone https://github.com/<you>/booktalk.git
+git clone https://github.com/old884888/booktalk.git
 cd booktalk
 pnpm i
 pnpm samples        # two original sample books in samples/

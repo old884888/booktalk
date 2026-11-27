@@ -1,5 +1,7 @@
 # 书说 BookTalk
 
+[![ci](https://github.com/old884888/booktalk/actions/workflows/ci.yml/badge.svg)](https://github.com/old884888/booktalk/actions/workflows/ci.yml)
+
 把一本你自己有的书用另一种说法重写，输出一本能直接读的 EPUB。本地优先、单用户、自带 API Key。
 
 > ⚠️ **只供个人使用**：把自己有权使用的书稿改成另一种文风，供自己读。把受版权保护作品的改写版公开发布或分发属于侵权——改得再彻底也一样。开始前请读 [DISCLAIMER.md](DISCLAIMER.md)（中文摘要在该文件末尾）。
