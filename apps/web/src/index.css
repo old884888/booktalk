@@ -1,0 +1,321 @@
+@import 'tailwindcss';
+@import './motion/motion.css';
+
+/*
+ * 果风设计系统：浅灰底 + 毛玻璃白卡 + 蓝色强调。
+ * 组件类集中在这里，组件里只写语义类名，别到处堆 Tailwind 长串。
+ * 动效不在这里：见 src/motion/（tokens + bloom / 分段药丸 / 翻面灯箱）。
+ */
+:root {
+  color-scheme: light;
+
+  --bg: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-2: #6e6e73;
+  --ink-3: #a1a1a6;
+  --blue: #0071e3;
+  --blue-hover: #0077ed;
+  --blue-soft: rgba(0, 113, 227, 0.08);
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.14);
+  --card: rgba(255, 255, 255, 0.72);
+  --card-solid: #ffffff;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 28px rgba(0, 0, 0, 0.05);
+  --shadow-pop: 0 2px 6px rgba(0, 0, 0, 0.06), 0 18px 48px rgba(0, 0, 0, 0.10);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
+}
+
+/* 背景两团柔光，给毛玻璃提供可折射的底色 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(680px 420px at 12% -6%, rgba(0, 113, 227, 0.16), transparent 62%),
+    radial-gradient(620px 420px at 96% 4%, rgba(120, 90, 255, 0.13), transparent 60%),
+    radial-gradient(700px 500px at 50% 108%, rgba(0, 190, 190, 0.10), transparent 65%);
+}
+
+code,
+pre,
+.mono {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-body {
+  font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', 'Source Han Serif SC', serif;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--card);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.card-solid {
+  background: var(--card-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.card-hover {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-pop);
+  border-color: rgba(0, 113, 227, 0.22);
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 113, 227, 0.32);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--blue-hover);
+}
+
+.btn-secondary {
+  background: rgba(120, 120, 128, 0.12);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(120, 120, 128, 0.18);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--blue);
+  padding: 6px 10px;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--blue-soft);
+}
+
+.btn-danger {
+  background: rgba(255, 59, 48, 0.1);
+  color: #d70015;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(255, 59, 48, 0.16);
+}
+
+.btn-sm {
+  padding: 5px 11px;
+  font-size: 12px;
+}
+
+/* 模型选择：按钮自己就是触发器，名字左、箭头右；面板从它左下角长出来 */
+.model-trigger {
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* ---------- 分段控件 ---------- */
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(120, 120, 128, 0.12);
+  border-radius: 12px;
+}
+
+.seg-item {
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--ink-2);
+  cursor: pointer;
+  /* 文字颜色 180ms 和药丸那 520ms 是两条独立的钟，改颜色不会拖着药丸一起变慢 */
+  transition: color 180ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* 白色药丸是 .seg-thumb 那条独立的层，选中项自己不上底色 */
+.seg-item[data-active='true'] {
+  color: var(--ink);
+}
+
+/* ---------- 控制条 ---------- */
+/* 一排控件单独放进浅灰槽里，放大屏上才不像"漂在空白里的几个按钮" */
+.toolbar {
+  border-radius: 16px;
+  background: rgba(120, 120, 128, 0.07);
+  padding: 12px 14px;
+}
+
+/* ---------- 表单 ---------- */
+.field {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.field::placeholder {
+  color: var(--ink-3);
+}
+
+.field:focus {
+  border-color: rgba(0, 113, 227, 0.55);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+
+/* ---------- 标签与状态 ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  background: rgba(120, 120, 128, 0.12);
+  color: var(--ink-2);
+}
+
+.pill-blue {
+  background: var(--blue-soft);
+  color: #0062c4;
+}
+
+.pill-green {
+  background: rgba(52, 199, 89, 0.12);
+  color: #248a3d;
+}
+
+.pill-amber {
+  background: rgba(255, 149, 0, 0.14);
+  color: #b25e00;
+}
+
+.pill-red {
+  background: rgba(255, 59, 48, 0.12);
+  color: #d70015;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.faint {
+  color: var(--ink-3);
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+/* ---------- 抽屉 ---------- */
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sheet-panel {
+  animation: sheet-in 0.22s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-panel {
+    animation: none;
+  }
+}
+
+/* 滚动条轻一点，别打断毛玻璃的干净感 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.14);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

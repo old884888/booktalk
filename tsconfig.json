@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@booktalk/core": ["packages/core/src/index.ts"],
+      "@booktalk/adapters": ["packages/adapters/src/index.ts"],
+      "@booktalk/providers": ["packages/providers/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "apps/server/src/**/*.ts",
+    "apps/web/src/**/*.ts",
+    "apps/web/src/**/*.tsx",
+    "scripts/**/*.ts",
+    "*.config.ts",
+    "vitest.setup.ts"
+  ],
+  "exclude": ["**/dist/**", "**/node_modules/**"]
+}

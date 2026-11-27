@@ -1,0 +1,47 @@
+{
+  "name": "booktalk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rewrite a book you own in another voice and export a readable EPUB — locally, with your own LLM key.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "dev:server": "pnpm --filter @booktalk/server dev",
+    "dev:web": "pnpm --filter @booktalk/web dev",
+    "build": "pnpm --filter @booktalk/server build && pnpm --filter @booktalk/web build",
+    "start": "node apps/server/dist/main.js",
+    "lint": "eslint . && node scripts/check-names.mjs && node scripts/check-imports.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:migrate": "pnpm --filter @booktalk/server db:migrate",
+    "samples": "node scripts/make-samples.mjs",
+    "mock-llm": "node scripts/mock-llm.mjs",
+    "smoke": "node scripts/smoke-books.mjs",
+    "smoke:tryon": "node scripts/smoke-tryon.mjs",
+    "smoke:rewrite": "node scripts/smoke-rewrite.mjs",
+    "smoke:book": "node scripts/smoke-book-rewrite.mjs",
+    "smoke:export": "node scripts/smoke-export.mjs",
+    "report": "tsx scripts/report-books.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "@types/node": "^24.7.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "eslint": "^9.36.0",
+    "fflate": "^0.8.2",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^3.2.4"
+  }
+}
