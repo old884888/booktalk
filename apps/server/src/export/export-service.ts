@@ -88,9 +88,14 @@ function toChapterIr(file: ChapterFile): ChapterIr {
   }
 }
 
+/**
+ * 批次目录名用的时间戳。
+ * 用 **UTC** 而不是本地时间：批次 id 是机器用的键（界面上显示的时间来自 createdAt），
+ * 用本地时间会让同一毫秒在不同时区生成不同 id，CI（UTC）和本地（UTC+8）就对不上。
+ */
 function stampOf(date: Date): string {
   const pad = (value: number): string => String(value).padStart(2, '0')
-  return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`
+  return `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}-${pad(date.getUTCHours())}${pad(date.getUTCMinutes())}${pad(date.getUTCSeconds())}`
 }
 
 /** 一章怎么装配：整章重写的走整章版，逐段的走原装配器 */

@@ -98,7 +98,8 @@ describe('exportBook', () => {
     expect(result.title).toContain('说书人')
     expect(result.fileName).toContain('说书人')
     expect(result.fileName?.endsWith('.epub')).toBe(true)
-    expect(result.id).toBe('storyteller-L2-20261124-173000')
+    // 批次 id 用 UTC：2026-11-24T09:30:00Z → 20261124-093000（界面上显示的时间另算）
+    expect(result.id).toBe('storyteller-L2-20261124-093000')
 
     const bytes = await readFile(join(bookDir(h.dataDir, h.bookId), 'exports', result.id, 'book.epub'))
     const files = unzipSync(new Uint8Array(bytes)) as Record<string, Uint8Array>
